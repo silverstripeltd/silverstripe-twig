@@ -23,9 +23,8 @@ class TwigSSGlobals
         if ($implementors) {
             foreach ($implementors as $implementor) {
 
-                // Create a new instance of the object for method calls
-                $implementor = new $implementor();
-                $exposedVariables = $implementor->get_template_global_variables();
+                // Calls each provider statically, as core does, so an abstract provider works
+                $exposedVariables = $implementor::get_template_global_variables();
 
                 foreach ($exposedVariables as $varName => $details) {
                     if (!is_array($details)) {
@@ -89,7 +88,7 @@ class TwigSSGlobals
             } else {
                 $property = $this->globals[$name];
                 if ($property['callable']) {
-                    $inst = $property['callable'][0]->{$property['callable'][1]}();
+                    $inst = $property['callable']();
                 } else {
                     throw new LogicException('
                         API for non callable variables is unknown
